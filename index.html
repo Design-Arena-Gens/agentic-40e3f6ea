@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>macOS WebOS</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Menu Bar -->
+    <div class="menu-bar">
+        <div class="menu-bar-left">
+            <div class="apple-logo">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+                </svg>
+            </div>
+            <div class="menu-item active">Finder</div>
+            <div class="menu-item">File</div>
+            <div class="menu-item">Edit</div>
+            <div class="menu-item">View</div>
+            <div class="menu-item">Go</div>
+            <div class="menu-item">Window</div>
+            <div class="menu-item">Help</div>
+        </div>
+        <div class="menu-bar-right">
+            <div class="menu-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+            </div>
+            <div class="menu-time" id="menu-time">12:00 PM</div>
+        </div>
+    </div>
+
+    <!-- Desktop -->
+    <div class="desktop" id="desktop">
+        <!-- Desktop Icons -->
+        <div class="desktop-icons">
+            <div class="desktop-icon" data-app="finder">
+                <div class="icon-image">📁</div>
+                <div class="icon-label">Finder</div>
+            </div>
+            <div class="desktop-icon" data-app="calculator">
+                <div class="icon-image">🔢</div>
+                <div class="icon-label">Calculator</div>
+            </div>
+            <div class="desktop-icon" data-app="notepad">
+                <div class="icon-image">📝</div>
+                <div class="icon-label">Notes</div>
+            </div>
+            <div class="desktop-icon" data-app="terminal">
+                <div class="icon-image">💻</div>
+                <div class="icon-label">Terminal</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dock -->
+    <div class="dock">
+        <div class="dock-item" data-app="finder" title="Finder">
+            <div class="dock-icon">📁</div>
+        </div>
+        <div class="dock-item" data-app="calculator" title="Calculator">
+            <div class="dock-icon">🔢</div>
+        </div>
+        <div class="dock-item" data-app="notepad" title="Notes">
+            <div class="dock-icon">📝</div>
+        </div>
+        <div class="dock-item" data-app="terminal" title="Terminal">
+            <div class="dock-icon">💻</div>
+        </div>
+        <div class="dock-divider"></div>
+        <div class="dock-item" data-app="settings" title="System Preferences">
+            <div class="dock-icon">⚙️</div>
+        </div>
+        <div class="dock-item trash" title="Trash">
+            <div class="dock-icon">🗑️</div>
+        </div>
+    </div>
+
+    <!-- Window Templates -->
+    <template id="calculator-template">
+        <div class="window calculator-window" data-app="calculator">
+            <div class="window-titlebar">
+                <div class="window-controls">
+                    <span class="window-control close"></span>
+                    <span class="window-control minimize"></span>
+                    <span class="window-control maximize"></span>
+                </div>
+                <div class="window-title">Calculator</div>
+            </div>
+            <div class="window-content">
+                <div class="calculator">
+                    <div class="calculator-display">0</div>
+                    <div class="calculator-buttons">
+                        <button class="calc-btn function">AC</button>
+                        <button class="calc-btn function">±</button>
+                        <button class="calc-btn function">%</button>
+                        <button class="calc-btn operator">÷</button>
+
+                        <button class="calc-btn number">7</button>
+                        <button class="calc-btn number">8</button>
+                        <button class="calc-btn number">9</button>
+                        <button class="calc-btn operator">×</button>
+
+                        <button class="calc-btn number">4</button>
+                        <button class="calc-btn number">5</button>
+                        <button class="calc-btn number">6</button>
+                        <button class="calc-btn operator">−</button>
+
+                        <button class="calc-btn number">1</button>
+                        <button class="calc-btn number">2</button>
+                        <button class="calc-btn number">3</button>
+                        <button class="calc-btn operator">+</button>
+
+                        <button class="calc-btn number zero">0</button>
+                        <button class="calc-btn number">.</button>
+                        <button class="calc-btn operator equals">=</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="notepad-template">
+        <div class="window notepad-window" data-app="notepad">
+            <div class="window-titlebar">
+                <div class="window-controls">
+                    <span class="window-control close"></span>
+                    <span class="window-control minimize"></span>
+                    <span class="window-control maximize"></span>
+                </div>
+                <div class="window-title">Notes</div>
+            </div>
+            <div class="window-content">
+                <div class="notepad">
+                    <div class="notepad-toolbar">
+                        <button class="toolbar-btn" title="New Note">📄</button>
+                        <button class="toolbar-btn" title="Save">💾</button>
+                        <button class="toolbar-btn" title="Delete">🗑️</button>
+                        <div class="toolbar-divider"></div>
+                        <button class="toolbar-btn" title="Bold"><b>B</b></button>
+                        <button class="toolbar-btn" title="Italic"><i>I</i></button>
+                        <button class="toolbar-btn" title="Underline"><u>U</u></button>
+                    </div>
+                    <div class="notepad-container">
+                        <div class="notepad-sidebar">
+                            <div class="note-item active" data-note-id="1">
+                                <div class="note-title">Welcome</div>
+                                <div class="note-preview">Welcome to macOS WebOS...</div>
+                            </div>
+                        </div>
+                        <textarea class="notepad-editor" placeholder="Start typing...">Welcome to macOS WebOS
+
+This is a fully functional note-taking application built with vanilla JavaScript.
+
+Features:
+• Create and manage multiple notes
+• Rich text formatting
+• Auto-save functionality
+• Beautiful macOS-inspired design
+
+Start typing to create your own notes!</textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="finder-template">
+        <div class="window finder-window" data-app="finder">
+            <div class="window-titlebar">
+                <div class="window-controls">
+                    <span class="window-control close"></span>
+                    <span class="window-control minimize"></span>
+                    <span class="window-control maximize"></span>
+                </div>
+                <div class="window-title">Finder</div>
+            </div>
+            <div class="window-content">
+                <div class="finder">
+                    <div class="finder-sidebar">
+                        <div class="sidebar-section">
+                            <div class="sidebar-title">Favorites</div>
+                            <div class="sidebar-item active" data-path="/">
+                                <span class="sidebar-icon">🏠</span>
+                                <span>Home</span>
+                            </div>
+                            <div class="sidebar-item" data-path="/documents">
+                                <span class="sidebar-icon">📄</span>
+                                <span>Documents</span>
+                            </div>
+                            <div class="sidebar-item" data-path="/downloads">
+                                <span class="sidebar-icon">⬇️</span>
+                                <span>Downloads</span>
+                            </div>
+                            <div class="sidebar-item" data-path="/desktop">
+                                <span class="sidebar-icon">🖥️</span>
+                                <span>Desktop</span>
+                            </div>
+                        </div>
+                        <div class="sidebar-section">
+                            <div class="sidebar-title">Devices</div>
+                            <div class="sidebar-item" data-path="/macintosh">
+                                <span class="sidebar-icon">💽</span>
+                                <span>Macintosh HD</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="finder-main">
+                        <div class="finder-toolbar">
+                            <div class="finder-nav">
+                                <button class="nav-btn" id="finder-back">‹</button>
+                                <button class="nav-btn" id="finder-forward">›</button>
+                            </div>
+                            <div class="finder-path" id="finder-path">Home</div>
+                            <div class="finder-view-controls">
+                                <button class="view-btn active" data-view="grid">⊞</button>
+                                <button class="view-btn" data-view="list">☰</button>
+                            </div>
+                        </div>
+                        <div class="finder-content grid-view" id="finder-content">
+                            <div class="file-item folder" data-name="Documents" data-type="folder">
+                                <div class="file-icon">📁</div>
+                                <div class="file-name">Documents</div>
+                            </div>
+                            <div class="file-item folder" data-name="Downloads" data-type="folder">
+                                <div class="file-icon">📁</div>
+                                <div class="file-name">Downloads</div>
+                            </div>
+                            <div class="file-item folder" data-name="Pictures" data-type="folder">
+                                <div class="file-icon">📁</div>
+                                <div class="file-name">Pictures</div>
+                            </div>
+                            <div class="file-item file" data-name="README.txt" data-type="file">
+                                <div class="file-icon">📄</div>
+                                <div class="file-name">README.txt</div>
+                            </div>
+                            <div class="file-item file" data-name="Notes.txt" data-type="file">
+                                <div class="file-icon">📝</div>
+                                <div class="file-name">Notes.txt</div>
+                            </div>
+                            <div class="file-item file" data-name="Image.png" data-type="file">
+                                <div class="file-icon">🖼️</div>
+                                <div class="file-name">Image.png</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="terminal-template">
+        <div class="window terminal-window" data-app="terminal">
+            <div class="window-titlebar">
+                <div class="window-controls">
+                    <span class="window-control close"></span>
+                    <span class="window-control minimize"></span>
+                    <span class="window-control maximize"></span>
+                </div>
+                <div class="window-title">Terminal</div>
+            </div>
+            <div class="window-content">
+                <div class="terminal">
+                    <div class="terminal-output" id="terminal-output">
+                        <div class="terminal-line">macOS WebOS Terminal v1.0</div>
+                        <div class="terminal-line">Type 'help' for available commands</div>
+                        <div class="terminal-line">&nbsp;</div>
+                    </div>
+                    <div class="terminal-input-line">
+                        <span class="terminal-prompt">user@macos-webos:~$</span>
+                        <input type="text" class="terminal-input" id="terminal-input" autocomplete="off" spellcheck="false">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="settings-template">
+        <div class="window settings-window" data-app="settings">
+            <div class="window-titlebar">
+                <div class="window-controls">
+                    <span class="window-control close"></span>
+                    <span class="window-control minimize"></span>
+                    <span class="window-control maximize"></span>
+                </div>
+                <div class="window-title">System Preferences</div>
+            </div>
+            <div class="window-content">
+                <div class="settings">
+                    <div class="settings-grid">
+                        <div class="settings-item">
+                            <div class="settings-icon">🎨</div>
+                            <div class="settings-label">Appearance</div>
+                        </div>
+                        <div class="settings-item">
+                            <div class="settings-icon">🖥️</div>
+                            <div class="settings-label">Desktop</div>
+                        </div>
+                        <div class="settings-item">
+                            <div class="settings-icon">🔊</div>
+                            <div class="settings-label">Sound</div>
+                        </div>
+                        <div class="settings-item">
+                            <div class="settings-icon">🌐</div>
+                            <div class="settings-label">Network</div>
+                        </div>
+                        <div class="settings-item">
+                            <div class="settings-icon">🔒</div>
+                            <div class="settings-label">Security</div>
+                        </div>
+                        <div class="settings-item">
+                            <div class="settings-icon">⚡</div>
+                            <div class="settings-label">Performance</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <script src="script.js"></script>
+</body>
+</html>
